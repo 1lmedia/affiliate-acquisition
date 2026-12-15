@@ -253,6 +253,22 @@
     }
     .callout p{font-family:var(--serif);font-size:22px;line-height:1.45}
     .callout span{display:block;margin-top:14px;font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+    .callout-under{margin-top:28px;padding:20px 24px}
+    .callout-under p{font-size:18px;line-height:1.5}
+    .callout-under span{margin-top:10px}
+    .problem-visual{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel);padding:24px;position:sticky;top:96px}
+    .problem-visual h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+    .problem-visual .pv-sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+    .pv-row{margin-bottom:18px}
+    .pv-row:last-child{margin-bottom:0}
+    .pv-row .pv-head{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:8px}
+    .pv-row .pv-head b{color:var(--text);font-weight:500}
+    .pv-row .pv-head span{color:var(--muted2);font-size:12px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+    .pv-bar{height:8px;background:#1e1e1e;border-radius:99px;overflow:hidden}
+    .pv-bar i{display:block;height:100%;background:linear-gradient(90deg,#8f8f89,#e8e8e3);border-radius:99px}
+    .pv-bar.weak i{background:linear-gradient(90deg,#4a4a46,#8f8f89)}
+    .pv-note{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.55}
+
     /* TOOLS */
     .tools{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
     .tools-grid{
@@ -767,10 +783,19 @@
               </div>
             </div>
           </div>
-          <div class="callout reveal">
-            <p>“The strongest affiliate programs aren't built by collecting the most affiliate links. They're built by systematically finding the right partners, activating them, and developing long-term relationships.”</p>
-            <span>The real issue</span>
+          <div class="problem-visual reveal" aria-label="Illustration of where affiliate programs break down">
+            <h3>Collecting links is not a system</h3>
+            <p class="pv-sub">The list grows. The revenue does not follow.</p>
+            <div class="pv-row"><div class="pv-head"><b>Affiliate links collected</b><span>Growing</span></div><div class="pv-bar"><i style="width:92%"></i></div></div>
+            <div class="pv-row"><div class="pv-head"><b>Right partners qualified</b><span>Unclear</span></div><div class="pv-bar weak"><i style="width:48%"></i></div></div>
+            <div class="pv-row"><div class="pv-head"><b>Signed partners activated</b><span>Stalled</span></div><div class="pv-bar weak"><i style="width:27%"></i></div></div>
+            <div class="pv-row"><div class="pv-head"><b>Partners developed long term</b><span>Neglected</span></div><div class="pv-bar weak"><i style="width:13%"></i></div></div>
+            <p class="pv-note">Five problems, one pattern: activity at the top, breakdown at every stage after it.</p>
           </div>
+        </div>
+        <div class="callout callout-under reveal">
+          <p>“The strongest affiliate programs aren't built by collecting the most affiliate links. They're built by systematically finding the right partners, activating them, and developing long-term relationships.”</p>
+          <span>The real issue</span>
         </div>
       </div>
     </section>
