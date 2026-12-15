@@ -1,122 +1,1369 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>One Life Media · Affiliate Acquisition Systems for DTC Brands</title>
-<meta name="description" content="We build Affiliate Acquisition Engines for DTC brands. We recruit and activate high-quality affiliates who actually post and sell.">
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#0a0a0a; color:#e8e8e8; font-family: Georgia, 'Times New Roman', serif; line-height:1.6; }
-  .wrap { max-width:880px; margin:0 auto; padding:0 24px; }
-  header { padding:28px 0; border-bottom:1px solid #262626; }
-  .brand { text-align:center; }
-  .brand img.logo { width:72%; max-width:440px; height:auto; opacity:0.97; }
-  .hero { padding:72px 0 56px; }
-  .kicker { font-family: Arial, Helvetica, sans-serif; font-size:12px; letter-spacing:3px; text-transform:uppercase; color:#9a9a9a; margin-bottom:20px; }
-  h1 { font-size:44px; line-height:1.15; font-weight:normal; color:#fff; margin-bottom:22px; }
-  h2 { font-size:28px; font-weight:normal; color:#fff; margin-bottom:16px; }
-  p { font-size:17px; color:#c9c9c9; margin-bottom:16px; }
-  .sub { font-size:19px; max-width:640px; }
-  .cta { display:inline-block; margin-top:18px; background:#f2f2f2; color:#0a0a0a; font-family: Arial, Helvetica, sans-serif; font-size:14px; letter-spacing:1px; text-transform:uppercase; padding:14px 28px; text-decoration:none; border:1px solid #f2f2f2; }
-  .cta:hover { background:transparent; color:#fff; }
-  section { padding:48px 0; border-top:1px solid #262626; }
-  .proof { display:flex; gap:24px; flex-wrap:wrap; margin-top:8px; }
-  .stat { flex:1; min-width:200px; border:1px solid #2c2c2c; padding:22px; }
-  .stat .num { font-size:32px; color:#fff; display:block; margin-bottom:6px; }
-  .stat span.label { font-family: Arial, Helvetica, sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#9a9a9a; }
-  .phase { margin-bottom:28px; }
-  .phase .step { font-family: Arial, Helvetica, sans-serif; font-size:12px; letter-spacing:2px; color:#9a9a9a; text-transform:uppercase; }
-  .phase h3 { font-size:21px; font-weight:normal; color:#fff; margin:6px 0 8px; }
-  ul { margin:0 0 16px 20px; color:#c9c9c9; font-size:17px; }
-  li { margin-bottom:8px; }
-  .cols { display:flex; gap:32px; flex-wrap:wrap; }
-  .cols div { flex:1; min-width:260px; }
-  footer { padding:40px 0 56px; border-top:1px solid #262626; font-family: Arial, Helvetica, sans-serif; font-size:12px; letter-spacing:1px; color:#777; text-transform:uppercase; }
-  .client { text-align:center; }
-  .client img { width:64%; max-width:380px; height:auto; }
-  .client .cap { font-family: Arial, Helvetica, sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#9a9a9a; margin-top:14px; }
-  @media (max-width:600px){ h1{font-size:32px;} .hero{padding:48px 0 40px;} }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <title>One Life Media | Affiliate Recruitment OS for DTC Brands</title>
+  <meta name="description" content="One Life Media builds and operates a brand-first affiliate recruitment system for DTC brands, from ideal partner definition and outbound recruitment to activation, management, and confidential client-specific operations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a0c;
+      --bg-soft: #0d0f12;
+      --panel: #111418;
+      --panel-2: #15191e;
+      --line: #292e34;
+      --line-soft: #20252a;
+      --text: #f0f1f2;
+      --muted: #a3a9af;
+      --dim: #737b83;
+      --silver: #c6cbd0;
+      --silver-2: #8d959d;
+      --max: 1200px;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", "Manrope", Arial, sans-serif;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .18;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 22px;
+      color: var(--silver-2);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 1px;
+      background: var(--silver-2);
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { text-wrap: balance; }
+    h1, h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      letter-spacing: -.035em;
+    }
+    h1 {
+      max-width: 820px;
+      margin-bottom: 25px;
+      font-size: clamp(3.2rem, 7.2vw, 6.2rem);
+      line-height: .99;
+    }
+    h2 {
+      margin-bottom: 20px;
+      font-size: clamp(2.35rem, 4.5vw, 4.1rem);
+      line-height: 1.06;
+    }
+    h3 {
+      margin-bottom: 10px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -.025em;
+      line-height: 1.35;
+    }
+    p { color: var(--muted); }
+    .lead {
+      max-width: 680px;
+      color: #c4c9ce;
+      font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+      line-height: 1.75;
+    }
+    .section-intro { max-width: 720px; margin-bottom: 46px; }
+    .section-intro p { max-width: 650px; font-size: 17px; }
+    .silver-rule {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #535b63 18%, #343a41 82%, transparent);
+      opacity: .72;
+    }
+    .cta {
+      display: inline-flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 0 22px;
+      border: 1px solid #d4d8dc;
+      border-radius: 2px;
+      background: #d9dde0;
+      color: #101215;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background .22s ease, color .22s ease, border-color .22s ease;
+    }
+    .cta::after { content: "↗"; font-size: 15px; line-height: 1; }
+    .cta:hover, .cta:focus-visible {
+      border-color: #eef0f2;
+      background: transparent;
+      color: #f1f2f3;
+      outline: none;
+    }
+    .text-link {
+      color: var(--silver);
+      text-decoration: none;
+      border-bottom: 1px solid #69717a;
+      padding-bottom: 3px;
+    }
+
+    /* Header */
+    .site-header {
+      position: relative;
+      z-index: 5;
+      border-bottom: 1px solid var(--line-soft);
+      background: rgba(9, 10, 12, .94);
+    }
+    .header-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .header-logo { width: 164px; height: auto; }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 38px);
+      margin-left: auto;
+    }
+    .header-nav a {
+      color: #9da4ab;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+    .header-nav a:hover { color: #fff; }
+    .header-cta { min-height: 43px; padding-inline: 15px; font-size: 9px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 86px 0 92px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -13%;
+      width: 55%;
+      height: 100%;
+      pointer-events: none;
+      border-left: 1px solid rgba(175, 183, 191, .07);
+      transform: skewX(-17deg);
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(300px, .82fr);
+      align-items: center;
+      gap: clamp(42px, 7vw, 96px);
+    }
+    .hero-copy { max-width: 760px; }
+    .hero h1 span { color: #aeb5bc; }
+    .hero .lead { max-width: 670px; margin-bottom: 30px; }
+    .hero-logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin: 0 0 30px;
+      min-height: 46px;
+    }
+    .hero-logo { width: min(310px, 72%); height: auto; opacity: .94; }
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      color: #7e878f;
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+    .hero-note::before { content: ""; width: 27px; height: 1px; background: #707981; }
+    .hero-console {
+      position: relative;
+      padding: 25px;
+      border: 1px solid #333a41;
+      background: #0d1013;
+      box-shadow: 0 28px 80px rgba(0,0,0,.35);
+    }
+    .hero-console::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 24px;
+      width: 64px;
+      height: 1px;
+      background: #c0c6cb;
+    }
+    .console-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      color: #8f979f;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .console-status { display: inline-flex; align-items: center; gap: 7px; color: #b9c0c6; }
+    .console-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #aeb7be;
+      box-shadow: 0 0 0 4px rgba(174,183,190,.09);
+    }
+    .console-core {
+      display: grid;
+      place-items: center;
+      min-height: 215px;
+      padding: 24px 10px;
+      text-align: center;
+    }
+    .core-orbit {
+      position: relative;
+      display: grid;
+      width: 148px;
+      height: 148px;
+      place-items: center;
+      border: 1px solid #555e66;
+      border-radius: 50%;
+    }
+    .core-orbit::before, .core-orbit::after {
+      content: "";
+      position: absolute;
+      border: 1px solid #30373e;
+      border-radius: 50%;
+    }
+    .core-orbit::before { inset: 13px; }
+    .core-orbit::after { inset: -12px; border-style: dashed; opacity: .6; }
+    .core-mark {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      place-items: center;
+      border: 1px solid #7f8992;
+      color: #e6e9eb;
+      font-family: var(--serif);
+      font-size: 29px;
+      letter-spacing: -.08em;
+    }
+    .core-caption {
+      margin: 22px 0 0;
+      color: #d2d6da;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .console-bottom {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+    }
+    .console-metric { padding: 16px 10px 0; border-right: 1px solid var(--line); }
+    .console-metric:last-child { border-right: 0; }
+    .console-metric strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #e4e7e9;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+    }
+    .console-metric span {
+      display: block;
+      color: #7e878f;
+      font-size: 8px;
+      letter-spacing: .12em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    /* Section foundations */
+    section { position: relative; padding: 108px 0; border-top: 1px solid var(--line-soft); }
+    .section-index {
+      display: block;
+      margin-bottom: 15px;
+      color: #737c84;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    /* Problem */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: clamp(42px, 8vw, 120px);
+      align-items: start;
+    }
+    .problem-copy p { max-width: 640px; font-size: 17px; }
+    .problem-statement {
+      padding: 27px 0 27px 28px;
+      border-left: 1px solid #7e8790;
+      color: #e3e6e8;
+      font-family: var(--serif);
+      font-size: clamp(1.55rem, 2.7vw, 2.35rem);
+      line-height: 1.3;
+    }
+    .problem-points {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 48px;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+    .problem-point { min-height: 160px; padding: 24px; background: var(--bg); }
+    .problem-point .symbol { display: block; margin-bottom: 24px; color: #aeb5bc; font-family: var(--serif); font-size: 23px; }
+    .problem-point strong { display: block; margin-bottom: 7px; color: #e0e3e6; font-size: 13px; }
+    .problem-point span { color: #879099; font-size: 12px; line-height: 1.55; }
+
+    /* Architecture */
+    .architecture-shell {
+      padding: 22px;
+      border: 1px solid #30363d;
+      background: #0c0f12;
+    }
+    .architecture-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 4px 4px 18px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .architecture-head span {
+      color: #8b949c;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .architecture-head .live-label { color: #c1c7cc; }
+    .architecture-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-color: #505961 #15191d; }
+    .architecture-svg { display: block; width: 100%; min-width: 760px; height: auto; padding: 18px 0 6px; }
+    .architecture-svg .connector { fill: none; stroke: #59626a; stroke-width: 1.15; opacity: .8; }
+    .architecture-svg .connector-dot { fill: #b7bec4; }
+    .architecture-svg .node-box { fill: #151a1f; stroke: #414950; stroke-width: 1; }
+    .architecture-svg .node-number { fill: #858f98; font: 700 10px var(--sans); letter-spacing: 1.6px; }
+    .architecture-svg .node-title { fill: #e5e8ea; font: 600 14px var(--sans); }
+    .architecture-svg .node-sub { fill: #8f989f; font: 11px var(--sans); }
+    .architecture-svg .center-box { fill: #d4d8dc; stroke: #f0f2f3; stroke-width: 1; }
+    .architecture-svg .center-title { fill: #111417; font: 700 19px var(--sans); letter-spacing: -.6px; }
+    .architecture-svg .center-sub { fill: #515a62; font: 11px var(--sans); }
+    .architecture-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 4px 0;
+      color: #7d8790;
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+    .architecture-foot .scroll-hint { display: none; }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin-top: 32px;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+    .tool-card {
+      min-height: 210px;
+      padding: 25px 23px;
+      background: #0d1013;
+      transition: background .2s ease;
+    }
+    .tool-card:hover { background: #14191e; }
+    .tool-number {
+      display: block;
+      margin-bottom: 31px;
+      color: #858e96;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+    }
+    .tool-card h3 { color: #e5e8ea; }
+    .tool-card p { margin-bottom: 0; color: #929ba3; font-size: 12px; line-height: 1.65; }
+
+    /* CRM and growth */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .visual-panel {
+      min-width: 0;
+      padding: 24px;
+      border: 1px solid #30373e;
+      background: #0d1013;
+    }
+    .panel-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 22px;
+      color: #9aa2a9;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .panel-label .panel-tag { color: #c2c8cd; }
+    .crm-window {
+      overflow: hidden;
+      border: 1px solid #343b42;
+      background: #101418;
+      font-family: var(--sans);
+    }
+    .crm-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 46px;
+      padding: 0 15px;
+      border-bottom: 1px solid #2b3238;
+      background: #151a1f;
+    }
+    .crm-brand {
+      color: #d8dde0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .crm-private {
+      color: #89939c;
+      font-size: 8px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .crm-body { display: grid; grid-template-columns: 125px 1fr; min-height: 330px; }
+    .crm-sidebar { padding: 18px 12px; border-right: 1px solid #293037; background: #0d1115; }
+    .crm-side-item {
+      margin-bottom: 7px;
+      padding: 8px 9px;
+      color: #7f8992;
+      font-size: 9px;
+      border-left: 2px solid transparent;
+    }
+    .crm-side-item.active { border-left-color: #b9c1c8; background: #1b2228; color: #e1e5e8; }
+    .crm-main { min-width: 0; padding: 17px 14px; }
+    .crm-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+    .crm-heading strong { color: #dfe3e6; font-size: 11px; font-weight: 600; }
+    .crm-heading span { color: #7d8790; font-size: 8px; }
+    .crm-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .crm-column { min-width: 0; }
+    .crm-column-title {
+      margin-bottom: 9px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #343b42;
+      color: #9ba4ac;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .crm-card {
+      min-height: 66px;
+      margin-bottom: 8px;
+      padding: 9px;
+      border: 1px solid #303840;
+      background: #171d22;
+    }
+    .crm-card strong { display: block; margin-bottom: 8px; color: #c5cbd0; font-size: 8px; font-weight: 600; }
+    .redacted {
+      display: block;
+      width: 74%;
+      height: 5px;
+      margin-bottom: 5px;
+      border-radius: 1px;
+      background: #56616a;
+      filter: blur(2.4px);
+      opacity: .75;
+    }
+    .redacted.short { width: 45%; }
+    .redacted.long { width: 90%; }
+    .crm-card .status-line {
+      display: inline-block;
+      width: 35px;
+      height: 5px;
+      margin-top: 5px;
+      border-radius: 4px;
+      background: #818b94;
+      opacity: .7;
+    }
+    .crm-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid #2b3238;
+      color: #75808a;
+      font-size: 8px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .crm-caption { margin: 16px 0 0; color: #7f8991; font-size: 11px; }
+    .growth-panel { display: flex; flex-direction: column; }
+    .growth-copy { max-width: 410px; margin-bottom: 14px; color: #a3abb2; font-size: 13px; }
+    .growth-svg { width: 100%; height: auto; margin-top: auto; overflow: visible; }
+    .growth-svg .gridline { stroke: #2a3036; stroke-width: 1; }
+    .growth-svg .axis { stroke: #626c75; stroke-width: 1; }
+    .growth-svg .curve {
+      fill: none;
+      stroke: #d1d6da;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 720;
+      stroke-dashoffset: 720;
+      animation: draw-curve 3.2s ease forwards;
+    }
+    .growth-svg .curve-glow { fill: none; stroke: #9da7af; stroke-width: 8; opacity: .08; }
+    .growth-svg text { fill: #929ca5; font: 10px var(--sans); letter-spacing: .4px; }
+    .growth-svg .point { fill: #d1d6da; stroke: #0d1013; stroke-width: 3; }
+    .disclaimer {
+      margin: 13px 0 0;
+      color: #9ba3aa;
+      font-size: 10px;
+      letter-spacing: .04em;
+    }
+    @keyframes draw-curve { to { stroke-dashoffset: 0; } }
+
+    /* Confidentiality */
+    .confidentiality {
+      background: #0b0d10;
+    }
+    .confidentiality-top {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: clamp(40px, 8vw, 110px);
+      align-items: start;
+    }
+    .confidentiality h2 { max-width: 530px; }
+    .confidentiality-copy p { max-width: 680px; font-size: 16px; }
+    .confidentiality-copy .strong-line {
+      color: #e5e8ea;
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 2.4vw, 2rem);
+      line-height: 1.35;
+    }
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 48px;
+      border: 1px solid #30363c;
+      background: #30363c;
+    }
+    .principle { min-height: 156px; padding: 24px; background: #0d1013; }
+    .principle svg { width: 22px; height: 22px; margin-bottom: 22px; stroke: #b8c0c6; fill: none; stroke-width: 1.4; }
+    .principle strong { display: block; margin-bottom: 8px; color: #e0e4e7; font-size: 13px; }
+    .principle p { margin: 0; font-size: 11px; line-height: 1.6; }
+
+    /* Pods */
+    .pod-shell {
+      margin-top: 46px;
+      padding: 26px;
+      border: 1px solid #343b42;
+      background: #0d1013;
+    }
+    .pod-root {
+      width: min(440px, 100%);
+      margin: 0 auto;
+      padding: 18px 22px;
+      border: 1px solid #89929a;
+      background: #171c21;
+      text-align: center;
+    }
+    .pod-root span, .pod-card span {
+      display: block;
+      color: #8e98a1;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .pod-root strong { display: block; margin-top: 5px; color: #e5e8ea; font-size: 13px; }
+    .pod-connectors {
+      display: block;
+      width: 100%;
+      height: 64px;
+    }
+    .pod-connectors path { fill: none; stroke: #606a73; stroke-width: 1.2; }
+    .pod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .pod-card {
+      position: relative;
+      min-height: 180px;
+      padding: 22px;
+      border: 1px solid #3b444c;
+      background: #12171b;
+    }
+    .pod-card::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 22px;
+      width: 35px;
+      height: 1px;
+      background: #c2c8cd;
+    }
+    .pod-card svg { width: 21px; height: 21px; margin-bottom: 18px; stroke: #b9c1c7; fill: none; stroke-width: 1.4; }
+    .pod-card strong { display: block; margin: 7px 0 12px; color: #e0e4e7; font-size: 14px; }
+    .pod-card p { margin: 0; color: #8f99a1; font-size: 11px; line-height: 1.6; }
+    .pod-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px 0 0;
+      color: #aeb6bd;
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .pod-note::before, .pod-note::after { content: ""; width: 28px; height: 1px; background: #59636c; }
+
+    /* Grivalle */
+    .client-section { background: #0b0d10; }
+    .client-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, .86fr);
+      gap: clamp(40px, 7vw, 90px);
+      align-items: center;
+    }
+    .client-logo-frame {
+      display: flex;
+      align-items: center;
+      min-height: 80px;
+      margin: 28px 0 30px;
+    }
+    .client-logo { width: min(245px, 72%); height: auto; object-fit: contain; }
+    .client-copy p { max-width: 660px; font-size: 15px; }
+    .client-copy .client-caption {
+      margin: 0 0 22px;
+      color: #8c969e;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .client-channels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 25px;
+    }
+    .client-channels span {
+      padding: 8px 11px;
+      border: 1px solid #343c43;
+      color: #adb5bc;
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .video-placeholder {
+      position: relative;
+      display: grid;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #49515a;
+      background: #101418;
+      box-shadow: 0 20px 60px rgba(0,0,0,.24);
+    }
+    .video-placeholder::before {
+      content: "";
+      position: absolute;
+      inset: 13px;
+      border: 1px solid rgba(190,198,205,.12);
+      pointer-events: none;
+    }
+    .video-placeholder::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 70px;
+      height: 1px;
+      background: #c2c9cf;
+    }
+    .video-content { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; }
+    .play-button {
+      display: grid;
+      width: 62px;
+      height: 62px;
+      margin-bottom: 18px;
+      place-items: center;
+      border: 1px solid #89939c;
+      border-radius: 50%;
+      color: #e6e9eb;
+    }
+    .play-button svg { width: 16px; height: 16px; margin-left: 3px; fill: currentColor; }
+    .video-content strong {
+      color: #e3e7e9;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+    }
+    .video-content span {
+      margin-top: 6px;
+      color: #8e98a0;
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    /* Founder and final CTA */
+    .founder-grid {
+      display: grid;
+      grid-template-columns: .65fr 1.35fr;
+      gap: clamp(40px, 8vw, 110px);
+      align-items: start;
+    }
+    .founder-label { color: #8c969e; font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .founder-name { margin: 0 0 17px; color: #e9ecee; font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.7rem); font-weight: 500; }
+    .founder-copy p { max-width: 720px; font-size: 15px; }
+    .final-cta {
+      padding: 95px 0 100px;
+      border-top: 1px solid var(--line);
+      background: #0d1013;
+      text-align: center;
+    }
+    .final-cta h2 { max-width: 760px; margin: 0 auto 20px; }
+    .final-cta p { max-width: 570px; margin: 0 auto 28px; }
+    .site-footer {
+      padding: 26px 0;
+      border-top: 1px solid #262d33;
+      background: #08090b;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-logo { width: 135px; height: auto; opacity: .8; }
+    .footer-copy { color: #69737c; font-size: 9px; letter-spacing: .12em; text-align: right; text-transform: uppercase; }
+
+    /* Motion */
+    [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      [data-reveal] { opacity: 1; transform: none; }
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-console { max-width: 580px; }
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+      .proof-grid, .client-grid { grid-template-columns: 1fr; }
+      .growth-panel { min-height: 370px; }
+      .client-grid { align-items: start; }
+      .client-video { max-width: 720px; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 36px, var(--max)); }
+      .header-inner { min-height: 72px; gap: 12px; }
+      .header-logo { width: 128px; }
+      .header-nav { display: none; }
+      .header-cta { min-height: 40px; padding: 0 10px; font-size: 8px; letter-spacing: .06em; }
+      .hero { padding: 64px 0 70px; }
+      .hero-grid { gap: 42px; }
+      .hero-logo { width: min(260px, 78%); }
+      .hero-console { padding: 19px; }
+      section { padding: 78px 0; }
+      .problem-grid, .confidentiality-top, .founder-grid { grid-template-columns: 1fr; gap: 30px; }
+      .problem-points { grid-template-columns: 1fr; }
+      .problem-point { min-height: auto; }
+      .problem-point .symbol { margin-bottom: 12px; }
+      .architecture-shell { padding: 14px; }
+      .architecture-head { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .architecture-svg { min-width: 760px; }
+      .architecture-foot { align-items: flex-start; flex-direction: column; }
+      .architecture-foot .scroll-hint { display: inline; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .tool-card { min-height: 0; padding: 21px; }
+      .tool-number { margin-bottom: 16px; }
+      .visual-panel { padding: 15px; }
+      .crm-body { grid-template-columns: 88px 1fr; min-height: 300px; }
+      .crm-sidebar { padding: 14px 7px; }
+      .crm-side-item { padding: 7px 5px; font-size: 8px; }
+      .crm-main { padding: 14px 9px; }
+      .crm-columns { gap: 5px; }
+      .crm-card { padding: 6px; min-height: 58px; }
+      .crm-card strong { font-size: 7px; }
+      .crm-column-title { font-size: 7px; letter-spacing: .04em; }
+      .crm-private { display: none; }
+      .principles { grid-template-columns: 1fr; }
+      .principle { min-height: 0; }
+      .pod-shell { padding: 16px; }
+      .pod-connectors { height: 38px; }
+      .pod-grid { grid-template-columns: 1fr; gap: 12px; }
+      .pod-card { min-height: 0; }
+      .pod-note { align-items: center; font-size: 8px; }
+      .pod-note::before, .pod-note::after { width: 13px; }
+      .client-logo { width: 210px; }
+      .final-cta { padding: 76px 0 80px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-copy { text-align: left; }
+    }
+    @media (max-width: 420px) {
+      h1 { font-size: clamp(2.7rem, 14vw, 3.4rem); }
+      .header-logo { width: 112px; }
+      .header-cta { min-height: 38px; padding: 0 8px; font-size: 7px; }
+      .cta { width: 100%; padding-inline: 12px; font-size: 9px; }
+      .console-bottom { grid-template-columns: 1fr; }
+      .console-metric { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .console-metric:last-child { border-bottom: 0; }
+      .console-metric strong { margin: 0; font-size: 16px; }
+      .console-metric span { text-align: right; }
+      .crm-body { grid-template-columns: 1fr; }
+      .crm-sidebar { display: none; }
+      .crm-main { padding: 12px 8px; }
+    }
+  </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><img class="logo" src="images/logo_metal_transparent.png" alt="One Life Media"></div></div></header>
-
-<div class="wrap">
-  <div class="hero">
-    <div class="kicker">Affiliate Acquisition Systems for DTC Brands</div>
-    <h1>We recruit and activate affiliates who actually post and sell.</h1>
-    <p class="sub">Most DTC brands do not have an affiliate problem. They have a recruitment problem. A program page and a commission rate do not bring in partners who sell. We build the system that does.</p>
-    <a class="cta" href="https://www.linkedin.com/in/vitortimoteoreal" target="_blank" rel="noopener">Message us on LinkedIn</a>
-  </div>
-
-  <section>
-    <div class="kicker">Our client</div>
-    <div class="client">
-      <img src="images/logo_grivalle-supplements_white.png" alt="Grivalle Supplements">
-      <div class="cap">Grivalle · Supplement brand · Brazil</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" aria-label="One Life Media home">
+        <img class="header-logo" src="images/logo_metal_transparent.png" alt="One Life Media">
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="#system">The system</a>
+        <a href="#confidentiality">Confidentiality</a>
+        <a href="#operation">Live operation</a>
+        <a href="#founder">About</a>
+      </nav>
+      <a class="cta header-cta" href="https://www.linkedin.com/in/vitortimoteoreal" target="_blank" rel="noopener noreferrer">Request a Free Affiliate Audit</a>
     </div>
-  </section>
+  </header>
 
-  <section>
-    <h2>The system runs live at Grivalle</h2>
-    <p>One Life Media runs the affiliate operation for Grivalle, a Brazilian supplement brand selling on TikTok Shop and Shopee. We recruit the affiliates, onboard them, send the samples, set the commissions and follow up on content until it is posted and selling. It is a daily operation, run on a working outbound cadence and a custom CRM built for this exact workflow.</p>
-    <p>In the current sprint the base grew to 60 to 70 recruited affiliates, with hundreds of creator videos published for the brand. That same engine, the same cadence, the same CRM discipline, is what we now install for English-speaking DTC brands.</p>
-    <div class="proof">
-      <div class="stat"><span class="num">60 to 70</span><span class="label">Affiliates recruited and managed for Grivalle</span></div>
-      <div class="stat"><span class="num">400+</span><span class="label">Creator videos published for the brand</span></div>
-      <div class="stat"><span class="num">2</span><span class="label">Marketplaces run daily, TikTok Shop and Shopee</span></div>
-    </div>
-  </section>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <div class="hero-logo-wrap">
+            <img class="hero-logo" src="images/logo_metal_transparent.png" alt="One Life Media">
+          </div>
+          <p class="eyebrow">Affiliate growth partner for DTC brands</p>
+          <h1 id="hero-title">High-performance affiliates. <span>Built into your growth system.</span></h1>
+          <p class="lead">One Life Media builds and operates the Affiliate Recruitment OS: the infrastructure to identify, recruit, qualify, activate, and develop the right partners for your brand.</p>
+          <a class="cta" href="https://www.linkedin.com/in/vitortimoteoreal" target="_blank" rel="noopener noreferrer">Request a Free Affiliate Audit</a>
+          <div class="hero-note">Brand-first representation. Dedicated operating infrastructure.</div>
+        </div>
 
-  <section>
-    <h2>How the engine works</h2>
-    <div class="phase">
-      <div class="step">Phase 1</div>
-      <h3>Setup and Strategy</h3>
-      <p>We audit your current affiliate program: ideal affiliate profile, commission, creative assets and tracking. Then we build the outreach sequences, the CRM pipeline and the qualification criteria.</p>
-    </div>
-    <div class="phase">
-      <div class="step">Phase 2</div>
-      <h3>Recruitment Campaign</h3>
-      <p>Multi-channel outbound, email and LinkedIn first, to source, qualify and onboard affiliates who fit your brand and your margins.</p>
-    </div>
-    <div class="phase">
-      <div class="step">Phase 3</div>
-      <h3>Ongoing Management and Optimization</h3>
-      <p>We monitor the base, nurture partners, refresh the sequences, expand the list and report on who is active and who is selling.</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="cols">
-      <div>
-        <h2>Who this is for</h2>
-        <ul>
-          <li>DTC and e-commerce brands with physical products and healthy margins</li>
-          <li>Brands that already have an affiliate program, or are launching one</li>
-          <li>Health, supplements and wellness first, then beauty, skincare and fitness</li>
-          <li>US, UK, Canada, Australia and English-speaking Europe</li>
-        </ul>
+        <aside class="hero-console" aria-label="Affiliate Recruitment OS visual" data-reveal>
+          <div class="console-top">
+            <span>One Life Media / System view</span>
+            <span class="console-status">Operating model</span>
+          </div>
+          <div class="console-core">
+            <div>
+              <div class="core-orbit"><div class="core-mark">OL</div></div>
+              <p class="core-caption">Affiliate Recruitment OS</p>
+            </div>
+          </div>
+          <div class="console-bottom">
+            <div class="console-metric"><strong>01</strong><span>Profile<br>and strategy</span></div>
+            <div class="console-metric"><strong>02</strong><span>Recruitment<br>and activation</span></div>
+            <div class="console-metric"><strong>03</strong><span>Management<br>and growth</span></div>
+          </div>
+        </aside>
       </div>
-      <div>
-        <h2>Who this is not for</h2>
-        <ul>
-          <li>Brands looking for a list of links instead of recruited partners</li>
-          <li>Brands with no margin room for a real commission</li>
-          <li>Anyone who wants affiliates without a product that converts</li>
-        </ul>
+    </section>
+
+    <section id="problem" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="problem-grid">
+          <div data-reveal>
+            <p class="eyebrow">The quiet program problem</p>
+            <h2 id="problem-title">A program can be live and still be quiet.</h2>
+          </div>
+          <div class="problem-copy" data-reveal>
+            <p class="problem-statement">An affiliate link is not a recruitment strategy. An open application page is not an active partner channel.</p>
+            <p>Many brands rely on inbound applications, generic outreach, and disconnected follow-up. The result is often a database of sign-ups without a deliberate process for finding the right people, earning their interest, getting them started, and helping the relationship develop.</p>
+            <p>We take a different view: affiliate quality matters more than affiliate volume. The objective is to build relationships with capable, professional partners who can represent the brand and create valuable work over time.</p>
+          </div>
+        </div>
+
+        <div class="problem-points" data-reveal>
+          <div class="problem-point">
+            <span class="symbol">I.</span>
+            <strong>Recruitment without precision</strong>
+            <span>Broad lists and generic messages do not create a strong reason for the right partner to respond.</span>
+          </div>
+          <div class="problem-point">
+            <span class="symbol">II.</span>
+            <strong>Sign-ups without activation</strong>
+            <span>A partner relationship needs onboarding, communication, support, and a clear first step.</span>
+          </div>
+          <div class="problem-point">
+            <span class="symbol">III.</span>
+            <strong>Activity without ownership</strong>
+            <span>Affiliate relationships should become a durable brand asset, not an agency-owned contact list.</span>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <section id="system" aria-labelledby="system-title">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <p class="eyebrow">The Affiliate Recruitment OS</p>
+          <h2 id="system-title">Eight tools. One connected operating system.</h2>
+          <p>Each tool has a distinct job. Together, they turn affiliate acquisition from scattered activity into a repeatable brand-side operation—from defining who belongs in the program to supporting the partners who join it.</p>
+        </div>
+
+        <div class="architecture-shell" data-reveal>
+          <div class="architecture-head">
+            <span>System architecture / Connected workflows</span>
+            <span class="live-label">One operating system · Eight integrated tools</span>
+          </div>
+          <div class="architecture-scroll" tabindex="0" aria-label="Scrollable Affiliate Recruitment OS architecture diagram">
+            <svg class="architecture-svg" viewBox="0 0 1000 650" role="img" aria-labelledby="architecture-title architecture-desc">
+              <title id="architecture-title">Affiliate Recruitment OS architecture</title>
+              <desc id="architecture-desc">Eight connected tools feed into the central Affiliate Recruitment OS: Ideal Affiliate Profile, Benchmarking, Outbound Cadence, Recruitment Offer, Activation System, Career Plan, Brand CRM, and Dedicated Pod.</desc>
+              <g class="connectors">
+                <path class="connector" d="M190 145 L405 275"/>
+                <path class="connector" d="M500 145 L500 250"/>
+                <path class="connector" d="M810 145 L595 275"/>
+                <path class="connector" d="M810 325 L650 325"/>
+                <path class="connector" d="M810 505 L595 375"/>
+                <path class="connector" d="M500 505 L500 390"/>
+                <path class="connector" d="M190 505 L405 375"/>
+                <path class="connector" d="M190 325 L350 325"/>
+                <circle class="connector-dot" cx="405" cy="275" r="3"/>
+                <circle class="connector-dot" cx="500" cy="250" r="3"/>
+                <circle class="connector-dot" cx="595" cy="275" r="3"/>
+                <circle class="connector-dot" cx="650" cy="325" r="3"/>
+                <circle class="connector-dot" cx="595" cy="375" r="3"/>
+                <circle class="connector-dot" cx="500" cy="390" r="3"/>
+                <circle class="connector-dot" cx="405" cy="375" r="3"/>
+                <circle class="connector-dot" cx="350" cy="325" r="3"/>
+              </g>
+
+              <g transform="translate(55 55)">
+                <rect class="node-box" width="270" height="90" rx="2"/>
+                <text class="node-number" x="18" y="24">01 / DEFINITION</text>
+                <text class="node-title" x="18" y="49">Ideal Affiliate Profile</text>
+                <text class="node-sub" x="18" y="69">Define the right partner</text>
+              </g>
+              <g transform="translate(365 55)">
+                <rect class="node-box" width="270" height="90" rx="2"/>
+                <text class="node-number" x="18" y="24">02 / INTELLIGENCE</text>
+                <text class="node-title" x="18" y="49">Benchmarking</text>
+                <text class="node-sub" x="18" y="69">Map the market and opportunity</text>
+              </g>
+              <g transform="translate(675 55)">
+                <rect class="node-box" width="270" height="90" rx="2"/>
+                <text class="node-number" x="18" y="24">03 / OUTREACH</text>
+                <text class="node-title" x="18" y="49">Outbound Cadence</text>
+                <text class="node-sub" x="18" y="69">Reach the right prospects</text>
+              </g>
+              <g transform="translate(675 280)">
+                <rect class="node-box" width="270" height="90" rx="2"/>
+                <text class="node-number" x="18" y="24">04 / POSITIONING</text>
+                <text class="node-title" x="18" y="49">Recruitment Offer</text>
+                <text class="node-sub" x="18" y="69">Give partners a reason to join</text>
+              </g>
+              <g transform="translate(675 505)">
+                <rect class="node-box" width="270" height="90" rx="2"/>
+                <text class="node-number" x="18" y="24">05 / ACTIVATION</text>
+                <text class="node-title" x="18" y="49">Activation System</text>
+                <text class="node-sub" x="18" y="69">Move from yes to first action</text>
+              </g>
+              <g transform="translate(365 505)">
+                <rect class="node-box" width="270" height="90" rx="2"/>
+                <text class="node-number" x="18" y="24">06 / DEVELOPMENT</text>
+                <text class="node-title" x="18" y="49">Career Plan</text>
+                <text class="node-sub" x="18" y="69">Develop long-term partners</text>
+              </g>
+              <g transform="translate(55 505)">
+                <rect class="node-box" width="270" height="90" rx="2"/>
+                <text class="node-number" x="18" y="24">07 / INFRASTRUCTURE</text>
+                <text class="node-title" x="18" y="49">Brand CRM</text>
+                <text class="node-sub" x="18" y="69">Keep the operation organized</text>
+              </g>
+              <g transform="translate(55 280)">
+                <rect class="node-box" width="270" height="90" rx="2"/>
+                <text class="node-number" x="18" y="24">08 / SEPARATION</text>
+                <text class="node-title" x="18" y="49">Dedicated Pod</text>
+                <text class="node-sub" x="18" y="69">Protect each brand's operation</text>
+              </g>
+
+              <g transform="translate(350 250)">
+                <rect class="center-box" width="300" height="150" rx="2"/>
+                <text class="center-title" x="150" y="63" text-anchor="middle">Affiliate Recruitment OS</text>
+                <line x1="45" y1="82" x2="255" y2="82" stroke="#8e979e" stroke-width="1"/>
+                <text class="center-sub" x="150" y="105" text-anchor="middle">One brand-side operating system</text>
+                <text class="center-sub" x="150" y="123" text-anchor="middle">Recruit · Activate · Develop</text>
+              </g>
+            </svg>
+          </div>
+          <div class="architecture-foot">
+            <span>Every tool feeds the same brand-specific operating workflow.</span>
+            <span class="scroll-hint">Scroll horizontally to explore the diagram</span>
+          </div>
+        </div>
+
+        <div class="tools-grid" data-reveal>
+          <article class="tool-card">
+            <span class="tool-number">01 / PROFILE</span>
+            <h3>Ideal Affiliate Profile</h3>
+            <p>Define the creator and affiliate characteristics that fit the brand: audience, content capability, category relevance, professionalism, and commercial alignment.</p>
+          </article>
+          <article class="tool-card">
+            <span class="tool-number">02 / INTELLIGENCE</span>
+            <h3>Benchmarking</h3>
+            <p>Study the category, competing programs, partner expectations, content patterns, and positioning opportunities to sharpen the recruitment strategy.</p>
+          </article>
+          <article class="tool-card">
+            <span class="tool-number">03 / OUTREACH</span>
+            <h3>Outbound Cadence</h3>
+            <p>Build researched prospect lists and structured outreach sequences, with follow-up designed to create relevant conversations rather than send volume for its own sake.</p>
+          </article>
+          <article class="tool-card">
+            <span class="tool-number">04 / OFFER</span>
+            <h3>Recruitment Offer</h3>
+            <p>Shape the partnership proposition, communication, incentives, and supporting materials around the brand and the kind of partner it wants to attract.</p>
+          </article>
+          <article class="tool-card">
+            <span class="tool-number">05 / ACTIVATION</span>
+            <h3>Activation System</h3>
+            <p>Guide each new partner through onboarding, product context, communication, first-content steps, feedback, and ongoing support.</p>
+          </article>
+          <article class="tool-card">
+            <span class="tool-number">06 / DEVELOPMENT</span>
+            <h3>Career Plan</h3>
+            <p>Create a path for partners to deepen their relationship with the brand through continued support, clear development opportunities, and long-term collaboration.</p>
+          </article>
+          <article class="tool-card">
+            <span class="tool-number">07 / INFRASTRUCTURE</span>
+            <h3>Brand CRM</h3>
+            <p>Organize prospect research, conversations, qualification, onboarding, follow-up, and partner activity inside a workflow designed around the brand's operation.</p>
+          </article>
+          <article class="tool-card">
+            <span class="tool-number">08 / OPERATING MODEL</span>
+            <h3>Dedicated Pod</h3>
+            <p>Give each brand a separated operating environment, with its own workflows, affiliate intelligence, communication history, and client-specific strategy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="infrastructure" aria-labelledby="infrastructure-title">
+      <div class="container">
+        <div class="section-intro" data-reveal>
+          <p class="eyebrow">The operating layer</p>
+          <h2 id="infrastructure-title">The work lives inside a system—not in scattered spreadsheets.</h2>
+          <p>Recruitment creates conversations. The CRM makes those conversations operational: every prospect, relationship, next action, and activation step has a place in the brand's workflow.</p>
+        </div>
+
+        <div class="proof-grid">
+          <div class="visual-panel" data-reveal>
+            <div class="panel-label">
+              <span>Brand CRM / Interface concept</span>
+              <span class="panel-tag">Private workspace</span>
+            </div>
+            <div class="crm-window" role="img" aria-label="Illustrative CRM dashboard with redacted prospect and affiliate records">
+              <div class="crm-topbar">
+                <span class="crm-brand">Affiliate workspace</span>
+                <span class="crm-private">Brand-specific environment</span>
+              </div>
+              <div class="crm-body">
+                <aside class="crm-sidebar" aria-hidden="true">
+                  <div class="crm-side-item active">Overview</div>
+                  <div class="crm-side-item">Prospects</div>
+                  <div class="crm-side-item">Partners</div>
+                  <div class="crm-side-item">Outreach</div>
+                  <div class="crm-side-item">Activation</div>
+                  <div class="crm-side-item">Activity</div>
+                </aside>
+                <div class="crm-main">
+                  <div class="crm-heading">
+                    <strong>Partner pipeline</strong>
+                    <span>Illustrative interface</span>
+                  </div>
+                  <div class="crm-columns">
+                    <div class="crm-column">
+                      <div class="crm-column-title">Research</div>
+                      <div class="crm-card"><strong>Creator profile</strong><i class="redacted long"></i><i class="redacted short"></i><i class="status-line"></i></div>
+                      <div class="crm-card"><strong>Audience fit</strong><i class="redacted"></i><i class="redacted short"></i></div>
+                    </div>
+                    <div class="crm-column">
+                      <div class="crm-column-title">Conversation</div>
+                      <div class="crm-card"><strong>Partner record</strong><i class="redacted long"></i><i class="redacted"></i><i class="status-line"></i></div>
+                      <div class="crm-card"><strong>Follow-up</strong><i class="redacted"></i><i class="redacted short"></i></div>
+                    </div>
+                    <div class="crm-column">
+                      <div class="crm-column-title">Activation</div>
+                      <div class="crm-card"><strong>Onboarding</strong><i class="redacted long"></i><i class="redacted short"></i><i class="status-line"></i></div>
+                      <div class="crm-card"><strong>Next action</strong><i class="redacted"></i><i class="redacted short"></i></div>
+                    </div>
+                  </div>
+                  <div class="crm-foot"><span>Client data concealed</span><span>Workflow preview</span></div>
+                </div>
+              </div>
+            </div>
+            <p class="crm-caption">A visual representation of the CRM layer. Records and identifying information are intentionally obscured.</p>
+          </div>
+
+          <div class="visual-panel growth-panel" data-reveal>
+            <div class="panel-label">
+              <span>Operating progression</span>
+              <span class="panel-tag">Illustrative model</span>
+            </div>
+            <p class="growth-copy">A partner channel develops through stages: establish the foundation, build qualified relationships, activate the right partners, and support continued momentum.</p>
+            <svg class="growth-svg" viewBox="0 0 520 330" role="img" aria-labelledby="growth-title growth-desc">
+              <title id="growth-title">Illustrative affiliate operating progression</title>
+              <desc id="growth-desc">A conceptual rising curve across foundation, recruitment, activation, and momentum. It is not a forecast or a client result.</desc>
+              <line class="gridline" x1="48" y1="70" x2="490" y2="70"/>
+              <line class="gridline" x1="48" y1="130" x2="490" y2="130"/>
+              <line class="gridline" x1="48" y1="190" x2="490" y2="190"/>
+              <line class="gridline" x1="48" y1="250" x2="490" y2="250"/>
+              <line class="axis" x1="48" y1="250" x2="490" y2="250"/>
+              <line class="axis" x1="48" y1="38" x2="48" y2="250"/>
+              <path class="curve-glow" d="M55 232 C112 228 132 220 174 211 C225 200 237 183 276 169 C328 150 348 127 382 99 C415 72 445 49 480 35"/>
+              <path class="curve" d="M55 232 C112 228 132 220 174 211 C225 200 237 183 276 169 C328 150 348 127 382 99 C415 72 445 49 480 35"/>
+              <circle class="point" cx="55" cy="232" r="4"/>
+              <circle class="point" cx="276" cy="169" r="4"/>
+              <circle class="point" cx="480" cy="35" r="4"/>
+              <text x="52" y="278">Foundation</text>
+              <text x="190" y="278">Recruitment</text>
+              <text x="320" y="278">Activation</text>
+              <text x="435" y="302" text-anchor="end">Momentum</text>
+              <text x="50" y="22">Conceptual progression</text>
+            </svg>
+            <p class="disclaimer">Illustrative operating progression. Not a forecast.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="confidentiality" class="confidentiality" aria-labelledby="confidentiality-title">
+      <div class="container">
+        <div class="confidentiality-top">
+          <div data-reveal>
+            <p class="eyebrow">Confidentiality by design</p>
+            <h2 id="confidentiality-title">Your operating intelligence stays yours.</h2>
+          </div>
+          <div class="confidentiality-copy" data-reveal>
+            <p class="strong-line">Client information is sacred. Confidentiality is part of the operating model—not a marketing claim added after the work is done.</p>
+            <p>Your affiliate lists, partner conversations, commercial terms, performance data, strategies, and internal processes are treated as confidential and protected by NDA. We do not publish client results or share one brand's private information with another.</p>
+            <p>One Life Media represents the brand in its affiliate relationships. The network is built for the brand, the relationships belong with the brand, and the operating intelligence remains within that brand's dedicated environment.</p>
+          </div>
+        </div>
+
+        <div class="principles" data-reveal>
+          <div class="principle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.3 8.2-8 10-4.7-1.8-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+            <strong>NDA-backed confidentiality</strong>
+            <p>Client information, results, and internal operating details are not public material.</p>
+          </div>
+          <div class="principle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+            <strong>Separated client environments</strong>
+            <p>Each brand has its own working context, CRM workflow, affiliate intelligence, and account strategy.</p>
+          </div>
+          <div class="principle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 20c.4-3.4 2.2-5 5.5-5M21.5 20c-.4-3.4-2.2-5-5.5-5M9 18h6"/></svg>
+            <strong>Brand-owned relationships</strong>
+            <p>Partners are recruited to work with the brand—not added to a shared agency network.</p>
+          </div>
+        </div>
+
+        <div class="pod-shell" data-reveal>
+          <div class="panel-label">
+            <span>Dedicated pod architecture</span>
+            <span class="panel-tag">Shared standards / Separate intelligence</span>
+          </div>
+          <div class="pod-root">
+            <span>One Life Media</span>
+            <strong>Operating standards, expertise, and execution</strong>
+          </div>
+          <svg class="pod-connectors" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M450 0 V24 M150 24 H750 M150 24 V64 M450 24 V64 M750 24 V64"/>
+          </svg>
+          <div class="pod-grid">
+            <article class="pod-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+              <span>Dedicated environment</span>
+              <strong>Brand workspace</strong>
+              <p>Its own affiliate CRM, prospect lists, partner history, workflow, and account strategy.</p>
+            </article>
+            <article class="pod-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+              <span>Dedicated environment</span>
+              <strong>Brand workspace</strong>
+              <p>Its own affiliate CRM, prospect lists, partner history, workflow, and account strategy.</p>
+            </article>
+            <article class="pod-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+              <span>Dedicated environment</span>
+              <strong>Brand workspace</strong>
+              <p>Its own affiliate CRM, prospect lists, partner history, workflow, and account strategy.</p>
+            </article>
+          </div>
+          <p class="pod-note">No cross-account sharing of client data, affiliate lists, strategies, or results.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="operation" class="client-section" aria-labelledby="operation-title">
+      <div class="container">
+        <div class="client-grid">
+          <div class="client-copy" data-reveal>
+            <p class="eyebrow">A live brand-side operation</p>
+            <h2 id="operation-title">Built in the work. Refined in the operation.</h2>
+            <div class="client-logo-frame">
+              <img class="client-logo" src="images/logo_grivalle-supplements_white.png" alt="Grivalle">
+            </div>
+            <p class="client-caption">Grivalle / Supplement brand</p>
+            <p>One Life Media works as an extension of the Grivalle team, building and operating its affiliate workflow across the brand's commerce channels. The work includes creator research, recruitment, outreach, negotiation, onboarding, activation, partner support, and ongoing relationship management.</p>
+            <p>The operation is supported by a custom CRM designed around the brand's workflow and requirements. The approach is brand-first: creators build a relationship with Grivalle itself, not with an agency-owned network that is reused across accounts.</p>
+            <div class="client-channels" aria-label="Grivalle commerce channels">
+              <span>TikTok Shop</span>
+              <span>Shopee</span>
+              <span>Mercado Livre</span>
+              <span>Yampi</span>
+            </div>
+          </div>
+          <div class="client-video" data-reveal>
+            <!-- VITOR: replace this block with the testimonial video embed -->
+            <div class="video-placeholder" role="img" aria-label="Client testimonial video placeholder">
+              <div class="video-content">
+                <div class="play-button" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><path d="M5 3.5 16 10 5 16.5Z"/></svg>
+                </div>
+                <strong>Client testimonial</strong>
+                <span>Grivalle / Brand-side perspective</span>
+              </div>
+            </div>
+            <p class="crm-caption">A client perspective on the operating partnership will appear here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="founder" aria-labelledby="founder-title">
+      <div class="container founder-grid">
+        <div data-reveal>
+          <p class="eyebrow">The operator</p>
+          <p class="founder-label">One Life Media / Founder</p>
+          <h2 class="founder-name" id="founder-title">Vitor Timóteo</h2>
+        </div>
+        <div class="founder-copy" data-reveal>
+          <p>Vitor brings a decade of experience across B2B and B2C sales, sales management, and digital marketing. His work has spanned more than thirty product categories, from direct sales environments to digital campaigns and affiliate operations—including building an affiliate network for his own information products.</p>
+          <p>One Life Media applies that operating background to a focused role: represent the brand, build the recruitment infrastructure, and develop partner relationships that become part of the brand's own growth capability.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="final-title">
+      <div class="container" data-reveal>
+        <p class="eyebrow">Start with an audit</p>
+        <h2 id="final-title">See what a real affiliate recruitment system could look like for your brand.</h2>
+        <p>Request a free affiliate audit. We will review your current approach and identify where recruitment, activation, and partner management can become more deliberate.</p>
+        <a class="cta" href="https://www.linkedin.com/in/vitortimoteoreal" target="_blank" rel="noopener noreferrer">Request a Free Affiliate Audit</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img class="footer-logo" src="images/logo_metal_transparent.png" alt="One Life Media">
+      <div class="footer-copy">Affiliate Recruitment OS / DTC Brands</div>
     </div>
-  </section>
+  </footer>
 
-  <section>
-    <h2>Start with a conversation</h2>
-    <p>If you run a DTC brand and your affiliate channel is quiet, send a message on LinkedIn with the word <strong>affiliates</strong>. You will get a plain answer on whether we can help, and what we would do first.</p>
-    <a class="cta" href="https://www.linkedin.com/in/vitortimoteoreal" target="_blank" rel="noopener">Message Vitor on LinkedIn</a>
-  </section>
-</div>
-
-<footer><div class="wrap">One Life Media · Affiliate Acquisition Engine for DTC Brands</div></footer>
+  <script>
+    (function () {
+      var revealItems = document.querySelectorAll("[data-reveal]");
+      if (!("IntersectionObserver" in window)) {
+        revealItems.forEach(function (item) { item.classList.add("is-visible"); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries, currentObserver) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+      revealItems.forEach(function (item) { observer.observe(item); });
+    }());
+  </script>
 </body>
 </html>
