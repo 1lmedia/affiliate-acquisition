@@ -94,6 +94,7 @@
     }
     .btn-ghost:hover{background:rgba(255,255,255,.06);box-shadow:none;border-color:var(--gold-line);color:var(--gold2)}
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    #scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold2));z-index:200;box-shadow:0 0 12px rgba(201,162,75,.45)}
     .reveal.visible{opacity:1;transform:none}
     @media (prefers-reduced-motion: reduce){
       .reveal{opacity:1;transform:none;transition:none}
@@ -172,44 +173,102 @@
       text-transform:uppercase;
       margin-bottom:24px;
     }
-    .mini-dash{
-      border:1px solid var(--line);
+    .crm-panel{
+      border:1px solid var(--line2);
       border-radius:var(--radius-sm);
-      background:#0a0a0a;
+      background:linear-gradient(180deg,#0c0c0c,#080808);
       overflow:hidden;
+      text-align:left;
     }
-    .mini-dash-top{
+    .crm-top{
       display:flex;
       align-items:center;
       justify-content:space-between;
-      padding:12px 14px;
+      gap:12px;
+      padding:14px 18px;
       border-bottom:1px solid var(--line);
       font-size:12px;
-      color:var(--muted);
+      letter-spacing:.12em;
+      color:var(--silver);
     }
-    .dots{display:flex;gap:6px}
-    .dots i{width:8px;height:8px;border-radius:50%;background:#2a2a2a;display:block}
-    .dots i:first-child{background:var(--gold)}
-    .mini-dash-body{padding:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-    .mini-stat{
+    .crm-live{display:inline-flex;align-items:center;gap:9px;font-weight:600}
+    .crm-live i{
+      width:8px;height:8px;border-radius:50%;background:var(--gold2);display:inline-block;
+      animation:pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(233,205,125,.45)}50%{box-shadow:0 0 0 6px rgba(233,205,125,0)}}
+    .crm-tag{
+      border:1px solid var(--gold-line);
+      background:var(--gold-soft);
+      color:var(--gold2);
+      border-radius:999px;
+      padding:5px 11px;
+      font-size:11px;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      white-space:nowrap;
+    }
+    .crm-stages{
+      display:grid;
+      grid-template-columns:1fr auto 1fr auto 1fr;
+      gap:12px;
+      align-items:stretch;
+      padding:20px 18px 6px;
+    }
+    .crm-stage{
       border:1px solid var(--line);
-      border-radius:10px;
-      padding:11px 10px;
+      border-radius:12px;
       background:#0e0e0e;
+      padding:16px 14px;
     }
-    .mini-stat span{display:block;font-size:11px;color:var(--muted2);letter-spacing:.08em;text-transform:uppercase}
-    .mini-stat strong{display:block;font-size:15px;margin-top:4px;font-weight:600}
-    .mini-stat .bar{height:5px;background:#1e1e1e;border-radius:99px;margin-top:9px;overflow:hidden}
-    .mini-stat .bar i{display:block;height:100%;background:linear-gradient(90deg,#8f8f89,var(--gold2));border-radius:99px}
-    .mini-foot{
-      padding:12px 14px;
+    .crm-stage.active{
+      border-color:var(--gold-line);
+      background:linear-gradient(180deg,var(--gold-soft),#0e0e0e 78%);
+      box-shadow:0 12px 30px rgba(0,0,0,.35);
+    }
+    .crm-stage-label{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);margin-bottom:6px}
+    .crm-stage.active .crm-stage-label{color:var(--gold2)}
+    .crm-stage strong{display:block;font-size:17px;font-weight:600;line-height:1.25}
+    .crm-stage p{font-size:12px;color:var(--muted);line-height:1.5;margin-top:5px}
+    .crm-bar{height:6px;background:#1e1e1e;border-radius:99px;overflow:hidden;margin-top:13px}
+    .crm-bar i{
+      display:block;height:100%;width:0;border-radius:99px;
+      background:linear-gradient(90deg,#8f8f89,var(--gold2));
+      animation:grow 1.4s ease .35s forwards;
+    }
+    @keyframes grow{to{width:var(--w)}}
+    .crm-arrow{align-self:center;color:var(--gold2);font-size:16px}
+    .crm-queue{padding:16px 18px 8px}
+    .crm-queue-title{
+      font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);margin-bottom:10px;
+    }
+    .crm-row{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:12px 14px;margin-bottom:9px;
+      border:1px solid var(--line);border-radius:10px;background:#0b0b0b;
+      font-size:14px;
+      opacity:0;animation:fadeUp .7s ease forwards;animation-delay:var(--d,0s);
+    }
+    @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .crm-chip{
+      font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+      border-radius:999px;padding:5px 10px;white-space:nowrap;
+      border:1px solid var(--line2);color:var(--silver);
+    }
+    .crm-chip.due{border-color:var(--gold-line);background:var(--gold-soft);color:var(--gold2)}
+    .crm-chip.prog{border-color:rgba(255,255,255,.28);color:#fff}
+    .crm-foot{
+      padding:13px 18px;
       border-top:1px solid var(--line);
-      display:flex;
-      justify-content:space-between;
-      font-size:12px;
-      color:var(--muted2);
+      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      font-size:12px;color:var(--muted2);
     }
-    .mini-foot .gold{color:var(--gold2)}
+    .crm-foot .gold{color:var(--gold2);font-weight:600}
+    @media (prefers-reduced-motion: reduce){
+      .crm-live i,.crm-bar i,.crm-row{animation:none}
+      .crm-bar i{width:var(--w)}
+      .crm-row{opacity:1}
+    }
     .pill{
       display:inline-flex;
       align-items:center;
@@ -288,6 +347,32 @@
       flex-direction:column;
       gap:16px;
       min-height:250px;
+      transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+    }
+    .tool:hover{
+      transform:translateY(-6px);
+      border-color:var(--gold-line);
+      box-shadow:0 22px 44px rgba(0,0,0,.4);
+    }
+    .tool-tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .tool-phase{
+      display:inline-block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--gold2);border:1px solid var(--gold-line);background:var(--gold-soft);
+      border-radius:999px;padding:5px 11px;
+    }
+    .tool-start{
+      display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:#0a0a0a;background:var(--gold2);border:1px solid var(--gold2);
+      border-radius:999px;padding:5px 11px;
+    }
+    .tool-featured{
+      border-color:var(--gold-line);
+      background:linear-gradient(180deg,var(--gold-soft),var(--panel) 62%);
+      box-shadow:0 18px 40px rgba(0,0,0,.35);
+    }
+    @media (min-width: 901px){
+      .tools-grid .tool:nth-child(even){margin-top:52px}
+      .tools-grid{padding-bottom:6px}
     }
     .tool-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
     .tool-icon{
@@ -636,7 +721,10 @@
       .brand img{height:36px}
       .hero-logo{padding:28px 20px 22px}
       .hero-logo img{height:58px}
-      .mini-dash-body{grid-template-columns:1fr 1fr}
+      .crm-stages{grid-template-columns:1fr;padding:16px 14px 2px}
+      .crm-arrow{justify-self:center;transform:rotate(90deg)}
+      .crm-top,.crm-queue,.crm-foot{padding-left:14px;padding-right:14px}
+      .crm-row{font-size:13px}
       .tool{padding:24px;min-height:0}
       .arch{padding:24px}
       .arch-diagram{grid-template-columns:1fr}
@@ -648,6 +736,7 @@
   </style>
 </head>
 <body>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
   <header>
     <div class="header-inner">
@@ -687,36 +776,42 @@
           <img src="images/logo_metal_transparent.png" alt="One Life Media logo">
           <p class="os-title">Affiliate Recruitment OS</p>
           <p class="os-sub">1 System · 8 Tools · Your Brand</p>
-          <div class="mini-dash">
-            <div class="mini-dash-top">
-              <span>RECRUITMENT PIPELINE</span>
-              <span class="dots"><i></i><i></i><i></i></span>
+          <div class="crm-panel">
+            <div class="crm-top">
+              <span class="crm-live"><i></i> BRAND CRM · LIVE PIPELINE</span>
+              <span class="crm-tag">Confidential</span>
             </div>
-            <div class="mini-dash-body">
-              <div class="mini-stat">
-                <span>Prospects</span>
+            <div class="crm-stages">
+              <div class="crm-stage active">
+                <span class="crm-stage-label">Stage 1</span>
                 <strong>Qualified</strong>
-                <div class="bar"><i style="width:72%"></i></div>
+                <p>Right partners, matched to the profile.</p>
+                <div class="crm-bar"><i style="--w:82%"></i></div>
               </div>
-              <div class="mini-stat">
-                <span>Outreach</span>
-                <strong>Active</strong>
-                <div class="bar"><i style="width:58%"></i></div>
+              <span class="crm-arrow" aria-hidden="true">→</span>
+              <div class="crm-stage">
+                <span class="crm-stage-label">Stage 2</span>
+                <strong>In Outreach</strong>
+                <p>Personal outreach, followed up daily.</p>
+                <div class="crm-bar"><i style="--w:58%"></i></div>
               </div>
-              <div class="mini-stat">
-                <span>Activation</span>
-                <strong>In progress</strong>
-                <div class="bar"><i style="width:44%"></i></div>
-              </div>
-              <div class="mini-stat">
-                <span>Follow-ups</span>
-                <strong>Scheduled</strong>
-                <div class="bar"><i style="width:81%"></i></div>
+              <span class="crm-arrow" aria-hidden="true">→</span>
+              <div class="crm-stage">
+                <span class="crm-stage-label">Stage 3</span>
+                <strong>Activating</strong>
+                <p>Onboarded, supported, first promotion.</p>
+                <div class="crm-bar"><i style="--w:36%"></i></div>
               </div>
             </div>
-            <div class="mini-foot">
+            <div class="crm-queue">
+              <p class="crm-queue-title">Today's queue</p>
+              <div class="crm-row" style="--d:.2s"><span>Follow-ups due today</span><span class="crm-chip due">Due</span></div>
+              <div class="crm-row" style="--d:.4s"><span>New partner onboarding</span><span class="crm-chip prog">In progress</span></div>
+              <div class="crm-row" style="--d:.6s"><span>Weekly report to the brand</span><span class="crm-chip sched">Scheduled</span></div>
+            </div>
+            <div class="crm-foot">
               <span>Brand CRM · Dedicated Pod</span>
-              <span class="gold">Confidential</span>
+              <span class="gold">Protected by NDA</span>
             </div>
           </div>
         </div>
@@ -796,11 +891,13 @@
         </div>
 
         <div class="tools-grid">
-          <article class="tool reveal">
+          <article class="tool tool-featured reveal">
             <div class="tool-top">
               <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+            <span class="tool-num">01</span>
             </div>
             <h3>Ideal Affiliate Profile</h3>
+            <div class="tool-tags"><span class="tool-start">Start here</span><span class="tool-phase">Foundation</span></div>
             <p>We define which affiliates fit your brand, products, and audience. The profile sharpens with data.</p>
             <div class="tool-visual" aria-hidden="true">
               <div class="row"><span>Audience fit</span><b>Defined</b></div>
@@ -812,8 +909,10 @@
           <article class="tool reveal">
             <div class="tool-top">
               <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg></span>
+            <span class="tool-num">02</span>
             </div>
             <h3>Benchmarking</h3>
+            <div class="tool-tags"><span class="tool-phase">Foundation</span></div>
             <p>We study competing programs and their best affiliates. What attracts the right partners, in your market.</p>
             <div class="tool-visual" aria-hidden="true">
               <div class="row"><span>Competitor programs</span><b>Mapped</b></div>
@@ -825,8 +924,10 @@
           <article class="tool reveal">
             <div class="tool-top">
               <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></span>
+            <span class="tool-num">03</span>
             </div>
             <h3>Outbound Cadence</h3>
+            <div class="tool-tags"><span class="tool-phase">Recruitment</span></div>
             <p>Daily prospecting, personal outreach, follow-up. A steady flow of conversations.</p>
             <div class="flow" aria-hidden="true">
               <span>Prospect</span><i>→</i><span>Research</span><i>→</i><span>Outreach</span><i>→</i><span>Follow-up</span><i>→</i><span>Qualify</span>
@@ -837,8 +938,10 @@
           <article class="tool reveal">
             <div class="tool-top">
               <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2H2v10l9.3 9.3a1.7 1.7 0 0 0 2.4 0l7.6-7.6a1.7 1.7 0 0 0 0-2.4Z"/><circle cx="7" cy="7" r="1.6"/></svg></span>
+            <span class="tool-num">04</span>
             </div>
             <h3>The Recruitment Offer</h3>
+            <div class="tool-tags"><span class="tool-phase">Recruitment</span></div>
             <p>Your commission, incentives, and brand story, packaged into an offer strong affiliates want.</p>
             <div class="tool-visual" aria-hidden="true">
               <div class="row"><span>Positioning</span><b>Clear</b></div>
@@ -850,8 +953,10 @@
           <article class="tool reveal">
             <div class="tool-top">
               <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg></span>
+            <span class="tool-num">05</span>
             </div>
             <h3>Activation System</h3>
+            <div class="tool-tags"><span class="tool-phase">Activation and Development</span></div>
             <p>Onboarding, resources, and support that turn signed affiliates into promoting partners.</p>
             <div class="flow" aria-hidden="true">
               <span>Welcome</span><i>→</i><span>Onboard</span><i>→</i><span>Support</span><i>→</i><span>First promotion</span>
@@ -862,8 +967,10 @@
           <article class="tool reveal">
             <div class="tool-top">
               <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17.5 9 11l4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+            <span class="tool-num">06</span>
             </div>
             <h3>Career Plan</h3>
+            <div class="tool-tags"><span class="tool-phase">Activation and Development</span></div>
             <p>A progression path with recognition and better terms. Good affiliates stay, and grow.</p>
             <div class="tool-visual" aria-hidden="true">
               <div class="row"><span>New partner</span><b>Stage 1</b></div>
@@ -876,8 +983,10 @@
           <article class="tool reveal">
             <div class="tool-top">
               <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5V12c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5"/><path d="M4 12v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12"/></svg></span>
+            <span class="tool-num">07</span>
             </div>
             <h3>Brand CRM</h3>
+            <div class="tool-tags"><span class="tool-phase">Infrastructure</span></div>
             <p>A CRM built around your operation. Every affiliate and follow-up, in one place.</p>
             <div class="tool-visual" aria-hidden="true">
               <div class="row"><span>Database</span><b>Organized</b></div>
@@ -889,8 +998,10 @@
           <article class="tool reveal">
             <div class="tool-top">
               <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5.2L12 2 4 5.2V12c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2.2 2.2L15.5 9"/></svg></span>
+            <span class="tool-num">08</span>
             </div>
             <h3>Dedicated Pod</h3>
+            <div class="tool-tags"><span class="tool-phase">Infrastructure</span></div>
             <p>Your own team and workspace. Your data stays inside, protected by NDA.</p>
             <div class="pod-diagram" aria-hidden="true">
               <div class="pod"><strong>Brand A</strong><span>Pod A</span></div>
@@ -1160,6 +1271,18 @@
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       els.forEach(function(el){ io.observe(el); });
+    })();
+    (function(){
+      var bar = document.getElementById('scroll-progress');
+      if(!bar) return;
+      function update(){
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+        bar.style.width = pct + '%';
+      }
+      document.addEventListener('scroll', update, { passive: true });
+      update();
     })();
   </script>
 </body>
