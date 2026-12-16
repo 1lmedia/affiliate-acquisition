@@ -489,6 +489,61 @@
     }
     .flow span{border:1px solid var(--line2);border-radius:999px;padding:6px 10px;background:#0e0e0e}
     .flow i{color:var(--gold2);font-style:normal}
+    /* THE PATH, WEEK BY WEEK */
+    .path{position:relative;max-width:1020px;margin:0 auto;padding:10px 0 4px}
+    .path-line{position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden}
+    .path-line i{display:block;width:100%;height:0;background:linear-gradient(180deg,var(--gold-deep),var(--gold2));transition:height .25s ease}
+    .path-stop{position:relative;width:50%;padding:0 52px 44px 0}
+    .path-stop.right{margin-left:50%;padding:0 0 44px 52px}
+    .path-stop:last-of-type{padding-bottom:8px}
+    .path-dot{
+      position:absolute;top:26px;right:-11px;width:22px;height:22px;border-radius:50%;
+      background:#0a0a0a;border:2px solid var(--gold);z-index:2;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .path-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold2)}
+    .path-stop.right .path-dot{right:auto;left:-11px}
+    .path-card{
+      border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+      padding:26px;transition:transform .3s ease,border-color .3s ease;
+    }
+    .path-card:hover{transform:translateY(-4px);border-color:var(--gold-line)}
+    .path-stop.first .path-card{border-color:var(--gold-line);background:linear-gradient(180deg,var(--gold-soft),var(--panel) 72%)}
+    .path-week{
+      display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;
+      letter-spacing:.16em;text-transform:uppercase;color:#06130a;
+      background:linear-gradient(90deg,var(--gold),var(--gold2));
+      border-radius:999px;padding:6px 12px;margin-bottom:14px;
+    }
+    .path-card h3{font-size:25px;margin-bottom:8px}
+    .path-card>p{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+    .path-tools{display:grid;gap:12px}
+    .path-tool{
+      display:flex;gap:13px;border:1px solid var(--line);border-radius:12px;background:#0b0b0b;padding:14px;
+    }
+    .path-tool .tool-icon{flex-shrink:0}
+    .path-tool h4{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:0;margin:0 0 3px}
+    .path-tool h4 span{color:var(--gold2);font-family:var(--serif);font-weight:500;margin-right:7px}
+    .path-tool p{font-size:13px;color:var(--muted);line-height:1.55}
+    .path-mile{
+      margin-top:16px;border-top:1px dashed var(--gold-line);padding-top:13px;
+      font-size:13.5px;color:var(--text);display:flex;gap:9px;align-items:flex-start;
+    }
+    .path-mile b{color:var(--gold2);font-weight:700;white-space:nowrap}
+    .path-base{
+      position:relative;margin-top:6px;border:1px solid var(--gold-line);border-radius:var(--radius);
+      background:linear-gradient(180deg,var(--gold-soft),#0b0d0b 78%);padding:26px;
+    }
+    .path-base h3{font-size:22px;margin-bottom:6px}
+    .path-base>p{color:var(--muted);font-size:14.5px;max-width:640px;margin-bottom:18px}
+    .path-base .path-tools{grid-template-columns:1fr 1fr}
+    @media (max-width: 900px){
+      .path-line{left:10px;transform:none}
+      .path-stop,.path-stop.right{width:100%;margin-left:0;padding:0 0 34px 40px}
+      .path-dot,.path-stop.right .path-dot{left:0;right:auto;top:24px}
+      .path-card{padding:22px}
+      .path-base .path-tools{grid-template-columns:1fr}
+    }
     /* ARCHITECTURE */
     .arch{
       border:1px solid var(--gold-line);
@@ -962,132 +1017,131 @@
     <section class="tools" id="system">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="eyebrow">The system</p>
-          <h2>One System. <em>Every Stage of Recruitment.</em></h2>
-          <p class="lead">Eight tools. One job each. All working as a single operation for your brand.</p>
+          <p class="eyebrow">The system, in order</p>
+          <h2>Not Everything at Once. <em>A Path, Week by Week.</em></h2>
+          <p class="lead">An affiliate program is built in stages, and each stage earns the next one. This is the order we run for your brand: foundation first, then recruitment, then activation, then development. Follow the path.</p>
         </div>
 
-        <div class="tools-grid">
-          <article class="tool tool-featured reveal">
-            <div class="tool-top">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
-            <span class="tool-num">01</span>
-            </div>
-            <h3>Ideal Affiliate Profile</h3>
-            <div class="tool-tags"><span class="tool-start">Start here</span><span class="tool-phase">Foundation</span></div>
-            <p>We define which affiliates fit your brand, products, and audience. The profile sharpens with data.</p>
-            <div class="tool-visual" aria-hidden="true">
-              <div class="row"><span>Audience fit</span><b>Defined</b></div>
-              <div class="row"><span>Content style</span><b>Reviewed</b></div>
-            </div>
-            <p class="get"><strong>You get</strong> A profile behind every recruitment decision.</p>
-          </article>
+        <div class="path" id="path">
+          <div class="path-line" aria-hidden="true"><i id="path-fill"></i></div>
 
-          <article class="tool reveal">
-            <div class="tool-top">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg></span>
-            <span class="tool-num">02</span>
+          <div class="path-stop first reveal">
+            <span class="path-dot" aria-hidden="true"></span>
+            <div class="path-card">
+              <span class="path-week">Weeks 1 to 2 · Foundation</span>
+              <h3>We Learn Your Market Before We Touch It</h3>
+              <p>Nothing goes out in week one. We study your market, define exactly who should sell your products, and build the offer those partners will hear.</p>
+              <div class="path-tools">
+              <div class="path-tool">
+                <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+                <div>
+                  <h4><span>01</span>Ideal Affiliate Profile</h4>
+                  <p>We define which affiliates fit your brand, products, and audience. Every later decision follows this profile.</p>
+                </div>
+              </div>
+              <div class="path-tool">
+                <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg></span>
+                <div>
+                  <h4><span>02</span>Benchmarking</h4>
+                  <p>We study competing programs and their best affiliates. What attracts the right partners, in your market.</p>
+                </div>
+              </div>
+              </div>
+              <p class="path-mile"><b>Milestone</b><span>Your profile is locked and your market is mapped. Recruitment can start.</span></p>
             </div>
-            <h3>Benchmarking</h3>
-            <div class="tool-tags"><span class="tool-phase">Foundation</span></div>
-            <p>We study competing programs and their best affiliates. What attracts the right partners, in your market.</p>
-            <div class="tool-visual" aria-hidden="true">
-              <div class="row"><span>Competitor programs</span><b>Mapped</b></div>
-              <div class="row"><span>Top affiliates</span><b>Studied</b></div>
-            </div>
-            <p class="get"><strong>You get</strong> Market facts, not guesses.</p>
-          </article>
+          </div>
 
-          <article class="tool reveal">
-            <div class="tool-top">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></span>
-            <span class="tool-num">03</span>
+          <div class="path-stop right reveal">
+            <span class="path-dot" aria-hidden="true"></span>
+            <div class="path-card">
+              <span class="path-week">Weeks 3 to 4 · Recruitment</span>
+              <h3>Conversations Start, Every Day</h3>
+              <p>With the profile locked, outreach begins. Daily prospecting, personal messages, follow-up that does not slip, and an offer built to win the right partners.</p>
+              <div class="path-tools">
+              <div class="path-tool">
+                <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></span>
+                <div>
+                  <h4><span>03</span>Outbound Cadence</h4>
+                  <p>Daily prospecting, personal outreach, follow-up. A steady flow of conversations with qualified partners.</p>
+                </div>
+              </div>
+              <div class="path-tool">
+                <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2H2v10l9.3 9.3a1.7 1.7 0 0 0 2.4 0l7.6-7.6a1.7 1.7 0 0 0 0-2.4Z"/><circle cx="7" cy="7" r="1.6"/></svg></span>
+                <div>
+                  <h4><span>04</span>The Recruitment Offer</h4>
+                  <p>Your commission, incentives, and brand story, packaged into an offer strong affiliates want.</p>
+                </div>
+              </div>
+              </div>
+              <p class="path-mile"><b>Milestone</b><span>First qualified affiliates onboarded, inside your own CRM.</span></p>
             </div>
-            <h3>Outbound Cadence</h3>
-            <div class="tool-tags"><span class="tool-phase">Recruitment</span></div>
-            <p>Daily prospecting, personal outreach, follow-up. A steady flow of conversations.</p>
-            <div class="flow" aria-hidden="true">
-              <span>Prospect</span><i>→</i><span>Research</span><i>→</i><span>Outreach</span><i>→</i><span>Follow-up</span><i>→</i><span>Qualify</span>
-            </div>
-            <p class="get"><strong>You get</strong> A pipeline that moves every day.</p>
-          </article>
+          </div>
 
-          <article class="tool reveal">
-            <div class="tool-top">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2H2v10l9.3 9.3a1.7 1.7 0 0 0 2.4 0l7.6-7.6a1.7 1.7 0 0 0 0-2.4Z"/><circle cx="7" cy="7" r="1.6"/></svg></span>
-            <span class="tool-num">04</span>
+          <div class="path-stop reveal">
+            <span class="path-dot" aria-hidden="true"></span>
+            <div class="path-card">
+              <span class="path-week">Weeks 5 to 8 · Activation</span>
+              <h3>Signed Becomes Selling</h3>
+              <p>Signing is the middle, not the end. Partners get onboarding, product education, and support until the first promotion is live, and then a reason to keep going.</p>
+              <div class="path-tools">
+              <div class="path-tool">
+                <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg></span>
+                <div>
+                  <h4><span>05</span>Activation System</h4>
+                  <p>Onboarding, resources, and support that turn signed affiliates into promoting partners.</p>
+                </div>
+              </div>
+              <div class="path-tool">
+                <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17.5 9 11l4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+                <div>
+                  <h4><span>06</span>Career Plan</h4>
+                  <p>A progression path with recognition and better terms. Good affiliates stay, and grow.</p>
+                </div>
+              </div>
+              </div>
+              <p class="path-mile"><b>Milestone</b><span>First promotions live. First sales. First GMV.</span></p>
             </div>
-            <h3>The Recruitment Offer</h3>
-            <div class="tool-tags"><span class="tool-phase">Recruitment</span></div>
-            <p>Your commission, incentives, and brand story, packaged into an offer strong affiliates want.</p>
-            <div class="tool-visual" aria-hidden="true">
-              <div class="row"><span>Positioning</span><b>Clear</b></div>
-              <div class="row"><span>Incentives</span><b>Structured</b></div>
-            </div>
-            <p class="get"><strong>You get</strong> An offer that wins the right partners.</p>
-          </article>
+          </div>
 
-          <article class="tool reveal">
-            <div class="tool-top">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg></span>
-            <span class="tool-num">05</span>
+          <div class="path-stop right reveal">
+            <span class="path-dot" aria-hidden="true"></span>
+            <div class="path-card">
+              <span class="path-week">Weeks 9 to 12 · Development</span>
+              <h3>The System Starts Compounding</h3>
+              <p>Now the data talks. What partners sell sharpens the profile. What converts improves the offer. Your weekly report shows a base that grows on a rhythm, not on luck.</p>
+              <div class="path-tools">
+                <div class="path-tool">
+                  <div>
+                    <h4><span>Loop</span>Learn, Refine, Recruit Again</h4>
+                    <p>Performance data feeds the Ideal Affiliate Profile and the Recruitment Offer, and the path runs again at a higher level.</p>
+                  </div>
+                </div>
+              </div>
+              <p class="path-mile"><b>Milestone</b><span>A partner base that compounds, with full visibility in your CRM.</span></p>
             </div>
-            <h3>Activation System</h3>
-            <div class="tool-tags"><span class="tool-phase">Activation and Development</span></div>
-            <p>Onboarding, resources, and support that turn signed affiliates into promoting partners.</p>
-            <div class="flow" aria-hidden="true">
-              <span>Welcome</span><i>→</i><span>Onboard</span><i>→</i><span>Support</span><i>→</i><span>First promotion</span>
-            </div>
-            <p class="get"><strong>You get</strong> Partners who start, not just sign.</p>
-          </article>
+          </div>
 
-          <article class="tool reveal">
-            <div class="tool-top">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17.5 9 11l4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
-            <span class="tool-num">06</span>
+          <div class="path-base reveal">
+            <span class="path-week">From day one · Under the whole path</span>
+            <h3>The Infrastructure Holding Every Week</h3>
+            <p>Two tools never wait for their week. They run under the path from the first day to the last.</p>
+            <div class="path-tools">
+              <div class="path-tool">
+                <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5V12c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5"/><path d="M4 12v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12"/></svg></span>
+                <div>
+                  <h4><span>07</span>Brand CRM</h4>
+                  <p>A CRM built around your operation. Every affiliate, conversation, and follow-up, in one place.</p>
+                </div>
+              </div>
+              <div class="path-tool">
+                <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5.2L12 2 4 5.2V12c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2.2 2.2L15.5 9"/></svg></span>
+                <div>
+                  <h4><span>08</span>Dedicated Pod</h4>
+                  <p>Your own team and workspace. Your data stays inside, protected by NDA.</p>
+                </div>
+              </div>
             </div>
-            <h3>Career Plan</h3>
-            <div class="tool-tags"><span class="tool-phase">Activation and Development</span></div>
-            <p>A progression path with recognition and better terms. Good affiliates stay, and grow.</p>
-            <div class="tool-visual" aria-hidden="true">
-              <div class="row"><span>New partner</span><b>Stage 1</b></div>
-              <div class="row"><span>Active affiliate</span><b>Stage 2</b></div>
-              <div class="bar"><i style="width:62%"></i></div>
-            </div>
-            <p class="get"><strong>You get</strong> Partners with a reason to stay.</p>
-          </article>
-
-          <article class="tool reveal">
-            <div class="tool-top">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5V12c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5"/><path d="M4 12v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12"/></svg></span>
-            <span class="tool-num">07</span>
-            </div>
-            <h3>Brand CRM</h3>
-            <div class="tool-tags"><span class="tool-phase">Infrastructure</span></div>
-            <p>A CRM built around your operation. Every affiliate and follow-up, in one place.</p>
-            <div class="tool-visual" aria-hidden="true">
-              <div class="row"><span>Database</span><b>Organized</b></div>
-              <div class="row"><span>Pipeline</span><b>Live</b></div>
-            </div>
-            <p class="get"><strong>You get</strong> Full visibility, no scattered chats.</p>
-          </article>
-
-          <article class="tool reveal">
-            <div class="tool-top">
-              <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5.2L12 2 4 5.2V12c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2.2 2.2L15.5 9"/></svg></span>
-            <span class="tool-num">08</span>
-            </div>
-            <h3>Dedicated Pod</h3>
-            <div class="tool-tags"><span class="tool-phase">Infrastructure</span></div>
-            <p>Your own team and workspace. Your data stays inside, protected by NDA.</p>
-            <div class="pod-diagram" aria-hidden="true">
-              <div class="pod"><strong>Brand A</strong><span>Pod A</span></div>
-              <div class="pod"><strong>Brand B</strong><span>Pod B</span></div>
-              <div class="pod"><strong>Brand C</strong><span>Pod C</span></div>
-              <div class="pod-sep">Nothing crosses between pods</div>
-            </div>
-            <p class="get"><strong>You get</strong> A private operation, only for your brand.</p>
-          </article>
+          </div>
         </div>
 
         <div style="text-align:center;margin-top:44px" class="reveal">
@@ -1110,22 +1164,6 @@
             <h3>Affiliate Recruitment OS · Architecture</h3>
             <p>From market to long-term partner.</p>
           </div>
-          <div class="arch-diagram" aria-label="Affiliate Recruitment OS architecture diagram">
-            <div class="arch-node"><strong>Market Intelligence</strong><span>Know the market</span></div>
-            <div class="arch-node"><strong>Ideal Profile</strong><span>Know who fits</span></div>
-            <div class="arch-node"><strong>Outbound Cadence</strong><span>Start conversations daily</span></div>
-            <div class="arch-node"><strong>Recruitment Offer</strong><span>Give them a reason</span></div>
-            <div class="arch-node"><strong>Recruitment</strong><span>Partners onboarded</span></div>
-            <div class="arch-node"><strong>Activation</strong><span>Signed to promoting</span></div>
-            <div class="arch-node"><strong>Career Plan</strong><span>Partners stay, grow</span></div>
-            <div class="arch-node"><strong>Management</strong><span>Support, reporting</span></div>
-            <div class="arch-connector">Connected by Brand CRM · Protected by Dedicated Pod</div>
-            <div class="arch-node core"><strong>Brand CRM</strong><span>Connects everything</span></div>
-            <div class="arch-node core"><strong>Dedicated Pod</strong><span>Protects everything</span></div>
-            <div class="arch-node"><strong>Recruit</strong><span>The right partners</span></div>
-            <div class="arch-node"><strong>Activate · Develop · Repeat</strong><span>One continuous cycle</span></div>
-          </div>
-
           <div class="curve-wrap">
             <div class="curve-head">
               <strong>The Operating Progression</strong>
@@ -1422,6 +1460,21 @@
           });
         }
       }
+    })();
+    (function(){
+      var fill = document.getElementById('path-fill');
+      var path = document.getElementById('path');
+      if(!fill || !path) return;
+      function updatePath(){
+        var r = path.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+        var total = r.height - vh * 0.35;
+        var done = Math.min(Math.max((vh * 0.65 - r.top) / (total > 0 ? total : 1), 0), 1);
+        fill.style.height = (done * 100) + '%';
+      }
+      document.addEventListener('scroll', updatePath, { passive: true });
+      window.addEventListener('resize', updatePath);
+      updatePath();
     })();
   </script>
 </body>
