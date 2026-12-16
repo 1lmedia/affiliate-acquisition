@@ -525,7 +525,13 @@
       border-bottom:12px solid transparent;
       margin-left:5px;
     }
-    .video-placeholder h3{font-size:26px;margin-bottom:8px}
+    .video-embed{padding:0;background:#000}
+
+.video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.video-embed .video-tag{z-index:2;pointer-events:none}
+
+.video-placeholder h3{font-size:26px;margin-bottom:8px}
     .video-placeholder p{color:var(--muted);max-width:520px;font-size:15px}
     .video-tag{
       position:absolute;
@@ -1098,13 +1104,9 @@
           </div>
         </div>
 
-        <!-- VITOR: replace this block with the testimonial video embed -->
-        <div class="video-placeholder reveal" role="img" aria-label="Client testimonial video placeholder">
+        <div class="video-placeholder video-embed reveal">
           <span class="video-tag">Client Testimonial</span>
-          <div class="play" aria-hidden="true"></div>
-          <h3>Client testimonial</h3>
-          <p>Hear directly from the brand about working with One Life Media: the recruitment process, the communication, and the day-to-day operation.</p>
-          <span class="video-duration">Video coming soon</span>
+          <iframe src="https://www.youtube.com/embed/e7RhYa24IBQ" title="Client testimonial from Diogo Morandin, Founder of Grivalle" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
 
         <p class="conf-note reveal"><strong>A note on confidentiality:</strong> We do not publish client performance numbers or confidential operational results. The work, infrastructure, and operating methodology can be demonstrated without exposing the business information entrusted to us.</p>
