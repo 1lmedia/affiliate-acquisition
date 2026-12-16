@@ -879,7 +879,6 @@
             <div class="crm-feed" aria-hidden="true">
               <span class="dot"></span>
               <span class="crm-feed-text" id="sale-feed-text"><b>New sale</b> · Creatine · <b>$39</b> · <span class="chan">TikTok Shop</span></span>
-              <span class="crm-feed-tag">Illustration</span>
             </div>
             <div class="crm-queue">
               <p class="crm-queue-title">Today's queue</p>
@@ -1335,7 +1334,7 @@
 
   <div class="sale-toast" id="sale-toast" role="status" aria-hidden="true">
     <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg></span>
-    <p id="sale-toast-text"><b>New sale</b> · Magnesium · <b>$29</b> · <span class="chan">Amazon</span><span class="tag">Illustration</span></p>
+    <p id="sale-toast-text"><b>New sale</b> · Magnesium · <b>$29</b> · <span class="chan">Amazon</span></p>
     <button id="sale-toast-close" aria-label="Dismiss sale notifications">×</button>
   </div>
 
@@ -1402,7 +1401,7 @@
         var j = 1, stopped = false, hideTimer = null, cycleTimer = null;
         function show(){
           if(stopped) return;
-          toastText.innerHTML = html(sales[j % sales.length]) + '<span class="tag">Illustration</span>';
+          toastText.innerHTML = html(sales[j % sales.length]) + '';
           j++;
           toast.classList.add('show');
           toast.setAttribute('aria-hidden','false');
