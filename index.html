@@ -878,7 +878,7 @@
             </div>
             <div class="crm-feed" aria-hidden="true">
               <span class="dot"></span>
-              <span class="crm-feed-text" id="sale-feed-text"><b>New sale</b> · Creatine · <span class="chan">TikTok Shop</span></span>
+              <span class="crm-feed-text" id="sale-feed-text"><b>New sale</b> · Creatine · <b>$39</b> · <span class="chan">TikTok Shop</span></span>
               <span class="crm-feed-tag">Illustration</span>
             </div>
             <div class="crm-queue">
@@ -1335,7 +1335,7 @@
 
   <div class="sale-toast" id="sale-toast" role="status" aria-hidden="true">
     <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg></span>
-    <p id="sale-toast-text"><b>New sale</b> · Magnesium · <span class="chan">Amazon</span><span class="tag">Illustration</span></p>
+    <p id="sale-toast-text"><b>New sale</b> · Magnesium · <b>$29</b> · <span class="chan">Amazon</span><span class="tag">Illustration</span></p>
     <button id="sale-toast-close" aria-label="Dismiss sale notifications">×</button>
   </div>
 
@@ -1370,18 +1370,18 @@
     })();
     (function(){
       var sales = [
-        ['Creatine','TikTok Shop'],
-        ['Magnesium','Amazon'],
-        ['Whey Protein','Shopify'],
-        ['Collagen','Online Store'],
-        ['Omega-3','TikTok Shop'],
-        ['Multivitamin','Amazon'],
-        ['Creatine','Shopify'],
-        ['Magnesium','TikTok Shop']
+        ['Creatine','$39','TikTok Shop'],
+        ['Magnesium','$29','Amazon'],
+        ['Whey Protein','$59','Shopify'],
+        ['Collagen','$45','Online Store'],
+        ['Omega-3','$25','TikTok Shop'],
+        ['Multivitamin','$35','Amazon'],
+        ['Creatine','$39','Shopify'],
+        ['Magnesium','$29','TikTok Shop']
       ];
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function html(s){
-        return '<b>New sale</b> \u00b7 ' + s[0] + ' \u00b7 <span class="chan">' + s[1] + '</span>';
+        return '<b>New sale</b> \u00b7 ' + s[0] + ' \u00b7 <b>' + s[1] + '</b> \u00b7 <span class="chan">' + s[2] + '</span>';
       }
       var feed = document.getElementById('sale-feed-text');
       var i = 0;
