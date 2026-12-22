@@ -22,11 +22,11 @@
       --silver:#c9c9c4;
       --silver2:#e8e8e3;
       --silver3:#9a9a94;
-      --gold:#3f9e57;
-      --gold2:#93e6ab;
-      --gold-deep:#2a7a3e;
-      --gold-soft:rgba(63,158,87,.13);
-      --gold-line:rgba(63,158,87,.38);
+      --gold:#2f7de1;
+      --gold2:#8ec5ff;
+      --gold-deep:#1e5cb0;
+      --gold-soft:rgba(47,125,225,.13);
+      --gold-line:rgba(47,125,225,.38);
       --radius:20px;
       --radius-sm:14px;
       --max:1200px;
@@ -83,7 +83,7 @@
       transition:transform .25s ease,background .25s ease,box-shadow .25s ease;
       white-space:nowrap;
     }
-    .btn:hover{transform:translateY(-1px);box-shadow:0 12px 32px rgba(63,158,87,.28)}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 12px 32px rgba(47,125,225,.28)}
     .btn .arrow{font-weight:400}
     .btn-ghost{
       background:transparent;
@@ -94,7 +94,7 @@
     }
     .btn-ghost:hover{background:rgba(255,255,255,.06);box-shadow:none;border-color:var(--gold-line);color:var(--gold2)}
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-    #scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold2));z-index:200;box-shadow:0 0 12px rgba(63,158,87,.45)}
+    #scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold2));z-index:200;box-shadow:0 0 12px rgba(47,125,225,.45)}
     .reveal.visible{opacity:1;transform:none}
     @media (prefers-reduced-motion: reduce){
       .reveal{opacity:1;transform:none;transition:none}
@@ -134,7 +134,7 @@
     .hero{
       padding:120px 0 100px;
       background:
-        radial-gradient(900px 420px at 70% -10%,rgba(63,158,87,.13),transparent 60%),
+        radial-gradient(900px 420px at 70% -10%,rgba(47,125,225,.13),transparent 60%),
         radial-gradient(700px 380px at 10% 20%,rgba(255,255,255,.04),transparent 60%),
         var(--bg);
       border-bottom:1px solid var(--line);
@@ -196,7 +196,7 @@
       width:8px;height:8px;border-radius:50%;background:var(--gold2);display:inline-block;
       animation:pulse 2s ease-in-out infinite;
     }
-    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(147,230,171,.45)}50%{box-shadow:0 0 0 6px rgba(147,230,171,0)}}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(142,197,255,.45)}50%{box-shadow:0 0 0 6px rgba(142,197,255,0)}}
     .crm-tag{
       border:1px solid var(--gold-line);
       background:var(--gold-soft);
@@ -259,7 +259,7 @@
       border-radius:10px;
       padding:11px 14px;
       display:flex;align-items:center;gap:11px;
-      font-size:13.5px;background:rgba(63,158,87,.05);
+      font-size:13.5px;background:rgba(47,125,225,.05);
     }
     .crm-feed .dot{width:8px;height:8px;border-radius:50%;background:var(--gold2);flex-shrink:0;animation:pulse 2s ease-in-out infinite}
     .crm-feed b{color:#fff;font-weight:600}
@@ -710,7 +710,7 @@
       border:1px solid var(--gold-line);
       border-radius:var(--radius);
       background:
-        radial-gradient(600px 260px at 50% 0%,rgba(63,158,87,.14),transparent 60%),
+        radial-gradient(600px 260px at 50% 0%,rgba(47,125,225,.14),transparent 60%),
         #0a0a0a;
       display:flex;
       flex-direction:column;
@@ -794,7 +794,7 @@
     .final{
       text-align:center;
       background:
-        radial-gradient(800px 360px at 50% 0%,rgba(63,158,87,.13),transparent 62%),
+        radial-gradient(800px 360px at 50% 0%,rgba(47,125,225,.13),transparent 62%),
         var(--bg2);
       border-top:1px solid var(--line);
       border-bottom:1px solid var(--line);
@@ -933,7 +933,7 @@
             </div>
             <div class="crm-feed" aria-hidden="true">
               <span class="dot"></span>
-              <span class="crm-feed-text" id="sale-feed-text"><b>New sale</b> · Creatine · <b>$39</b> · <span class="chan">TikTok Shop</span></span>
+              <span class="crm-feed-text" id="sale-feed-text"><b>New trial</b> · AI SaaS · <b>Pro plan</b> · <span class="chan">YouTube</span></span>
             </div>
             <div class="crm-queue">
               <p class="crm-queue-title">Today's queue</p>
@@ -1199,7 +1199,7 @@
               <defs>
                 <linearGradient id="curveGrad" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stop-color="#8f8f89"/>
-                  <stop offset="100%" stop-color="#93e6ab"/>
+                  <stop offset="100%" stop-color="#8ec5ff"/>
                 </linearGradient>
               </defs>
               <g stroke="rgba(255,255,255,.08)" stroke-width="1">
@@ -1217,7 +1217,7 @@
                 <text x="12" y="155">Momentum</text>
               </g>
               <path class="curve-path" d="M70 195 C 190 190, 260 175, 360 150 S 580 105, 680 70 S 820 45, 860 38" fill="none" stroke="url(#curveGrad)" stroke-width="3" stroke-linecap="round"/>
-              <g fill="#93e6ab">
+              <g fill="#8ec5ff">
                 <circle cx="70" cy="195" r="5"/>
                 <circle cx="360" cy="150" r="5"/>
                 <circle cx="680" cy="70" r="5"/>
@@ -1399,8 +1399,8 @@
 
   <div class="sale-toast" id="sale-toast" role="status" aria-hidden="true">
     <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg></span>
-    <p id="sale-toast-text"><b>New sale</b> · Magnesium · <b>$29</b> · <span class="chan">Amazon</span></p>
-    <button id="sale-toast-close" aria-label="Dismiss sale notifications">×</button>
+    <p id="sale-toast-text"><b>New signup</b> · B2B platform · <b>Team plan</b> · <span class="chan">Newsletter</span></p>
+    <button id="sale-toast-close" aria-label="Dismiss notifications">×</button>
   </div>
 
   <script>
@@ -1434,18 +1434,18 @@
     })();
     (function(){
       var sales = [
-        ['Creatine','$39','TikTok Shop'],
-        ['Magnesium','$29','Amazon'],
-        ['Whey Protein','$59','Shopify'],
-        ['Collagen','$45','Online Store'],
-        ['Omega-3','$25','TikTok Shop'],
-        ['Multivitamin','$35','Amazon'],
-        ['Creatine','$39','Shopify'],
-        ['Magnesium','$29','TikTok Shop']
+        ['New trial','AI SaaS','Pro plan','YouTube'],
+        ['New signup','B2B platform','Team plan','Newsletter'],
+        ['New account','Fintech app','Premium','X'],
+        ['New install','Consumer app','Annual plan','YouTube'],
+        ['New subscription','Digital product','$49','Online Store'],
+        ['New sale','Creatine','$39','TikTok Shop'],
+        ['New sale','Skincare set','$45','Shopify'],
+        ['New upgrade','SaaS tool','Scale plan','LinkedIn']
       ];
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function html(s){
-        return '<b>New sale</b> \u00b7 ' + s[0] + ' \u00b7 <b>' + s[1] + '</b> \u00b7 <span class="chan">' + s[2] + '</span>';
+        return '<b>' + s[0] + '</b> \u00b7 ' + s[1] + ' \u00b7 <b>' + s[2] + '</b> \u00b7 <span class="chan">' + s[3] + '</span>';
       }
       var feed = document.getElementById('sale-feed-text');
       var i = 0;
